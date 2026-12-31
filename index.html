@@ -3,699 +3,482 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d18">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
 <title>أبو صطيف AI</title>
-
 <style>
-:root {
-  --bg:#090d18;
-  --panel:#111a2b;
-  --panel2:#17243a;
-  --line:#263650;
-  --text:#edf4ff;
-  --muted:#91a3bd;
-  --blue:#55b8ff;
-  --cyan:#58eadb;
-  --danger:#ff687d;
+:root{
+  --bg:#080b16;--panel:#11182a;--panel2:#17223a;
+  --line:#263957;--text:#f1f6ff;--muted:#91a4c1;
+  --blue:#53baff;--cyan:#55eadb;--purple:#9275ff;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 50% -10%,#173b60 0,transparent 40%),
-    var(--bg);
-  color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 50% -15%,#244b78 0,transparent 48%),
+  radial-gradient(ellipse at 100% 55%,#211a48 0,transparent 40%),var(--bg);
+  color:var(--text);font-family:system-ui,"Segoe UI",sans-serif;
+  min-height:100vh
 }
-button,input,textarea {font:inherit}
-button {cursor:pointer}
-.app {
-  width:100%;
-  max-width:850px;
-  min-height:100vh;
-  margin:auto;
-  display:flex;
-  flex-direction:column;
-  padding:15px;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:900px;margin:auto;padding:15px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding:8px 0 16px;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;
+  font-size:25px;background:linear-gradient(140deg,#168fcf,#7854e8);
+  box-shadow:0 0 25px #438dff44}
+.brand h1{font-size:19px;margin:0}
+.brand small{color:var(--muted);font-size:11px}
+.status{font-size:11px;color:var(--cyan)}
+.status:before{content:"";display:inline-block;width:7px;height:7px;
+  border-radius:50%;background:var(--cyan);margin-left:6px}
+.hero{text-align:center;padding:25px 8px 20px}
+.robot-stage{width:210px;height:205px;margin:auto;position:relative;
+  display:grid;place-items:center}
+.aura{position:absolute;width:185px;height:185px;border-radius:50%;
+  background:radial-gradient(circle,#3d8cff35,transparent 70%);
+  animation:aura 3s ease-in-out infinite}
+@keyframes aura{50%{transform:scale(1.18);opacity:.6}}
+.robot{
+  width:145px;height:137px;border-radius:42px;position:relative;z-index:1;
+  background:linear-gradient(145deg,#29466c,#121d38 65%,#35275f);
+  border:2px solid #5a8cbd;box-shadow:0 0 35px #3a9dff44,
+  inset 0 0 25px #76c9ff22;animation:float 3s ease-in-out infinite;
 }
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:10px 2px 17px;
-  border-bottom:1px solid var(--line);
-}
-.brand {display:flex;align-items:center;gap:12px}
-.logo {
-  width:48px;height:48px;border-radius:16px;
-  display:grid;place-items:center;
-  font-size:26px;
-  background:linear-gradient(145deg,#1e9bd5,#6558d9);
-  box-shadow:0 0 25px #168ed544;
-}
-.brand h1 {font-size:20px;margin:0}
-.brand small {color:var(--muted);font-size:12px}
-.status {font-size:12px;color:var(--cyan)}
-.status::before {
-  content:"";display:inline-block;
-  width:7px;height:7px;border-radius:50%;
-  background:var(--cyan);margin-left:6px;
-}
-.hero {
-  text-align:center;
-  padding:23px 10px 18px;
-}
-.robot {
-  width:105px;height:105px;margin:auto auto 12px;
-  border-radius:32px;
-  display:grid;place-items:center;
-  font-size:55px;
-  background:linear-gradient(145deg,#142e4d,#20204b);
-  border:1px solid #3a6590;
-  box-shadow:0 0 35px #1d9fe533;
-  animation:float 3s ease-in-out infinite;
-}
-@keyframes float {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-7px)}
-}
-.hero h2 {margin:8px 0;font-size:22px}
-.hero p {margin:0;color:var(--muted);font-size:13px}
-.section-title {
-  font-size:13px;color:var(--muted);
-  margin:10px 2px;
-}
-.modes {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-}
-.mode {
-  color:var(--text);
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:11px 5px;
-  min-height:66px;
-  transition:.2s;
-}
-.mode span {display:block;font-size:21px;margin-bottom:4px}
-.mode small {font-size:11px}
-.mode.active {
-  background:#15344c;
-  border-color:var(--blue);
-  box-shadow:0 0 15px #42b9ff22;
-}
-.chat {
-  margin-top:18px;
-  background:#0d1524;
-  border:1px solid var(--line);
-  border-radius:18px;
-  min-height:300px;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-}
-.chat-head {
-  padding:13px 15px;
-  background:var(--panel);
-  border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;
-  align-items:center;
-}
-.chat-head strong {font-size:14px}
-.chat-head button {
-  border:0;background:transparent;color:var(--muted);
-  font-size:12px;
-}
-.messages {
-  padding:15px;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  flex:1;
-  min-height:230px;
-  max-height:48vh;
-  overflow-y:auto;
-}
-.msg {
-  max-width:88%;
-  padding:12px 14px;
-  border-radius:15px;
-  font-size:14px;
-  line-height:1.8;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.msg.bot {
-  align-self:flex-start;
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-top-right-radius:4px;
-}
-.msg.user {
-  align-self:flex-end;
-  background:#16456b;
-  border:1px solid #28638c;
-  border-top-left-radius:4px;
-}
-.msg .tools {
-  display:flex;gap:12px;margin-top:7px;
-}
-.msg .tools button {
-  border:0;background:transparent;
-  color:var(--cyan);font-size:12px;padding:2px;
-}
-.typing {color:var(--muted);font-size:13px}
-.composer {
-  padding:12px;
-  display:flex;gap:8px;
-  border-top:1px solid var(--line);
-  background:var(--panel);
-  align-items:flex-end;
-}
-.composer textarea {
-  min-width:0;flex:1;
-  resize:none;max-height:120px;
-  min-height:45px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:#0b1422;color:var(--text);
-  padding:12px;
-  outline:none;
-}
-.composer textarea:focus {border-color:var(--blue)}
-.action {
-  width:45px;height:45px;flex-shrink:0;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:var(--panel2);
-  color:var(--text);
-  font-size:19px;
-}
-.action.primary {
-  background:linear-gradient(135deg,#168ed5,#6558d9);
-  border:0;
-}
-.action.listening {
-  background:#7d263b;border-color:var(--danger);
-}
-.bottom {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:8px;
-  margin-top:13px;
-}
-.bottom button {
-  flex:1;padding:11px 6px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--muted);
-  font-size:12px;
-}
-.settings {
-  margin-top:18px;
-  padding:15px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:var(--panel);
-}
-.settings h3 {margin:0 0 12px;font-size:15px}
-.settings label {
-  display:block;font-size:12px;
-  color:var(--muted);margin:10px 0 6px;
-}
-.settings input,.settings select {
-  width:100%;padding:11px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:#0b1422;color:var(--text);
-  outline:none;
-}
-.settings button {
-  margin-top:10px;width:100%;
-  padding:11px;border:0;border-radius:10px;
-  background:#17649a;color:white;
-}
-.note {
-  color:var(--muted);font-size:11px;
-  line-height:1.8;margin-top:10px;
-}
-footer {
-  text-align:center;color:#60728c;
-  font-size:11px;padding:20px 0 8px;
-}
-@media(min-width:600px) {
-  .modes {grid-template-columns:repeat(5,minmax(0,1fr))}
-  .app {padding:22px}
-}
+@keyframes float{50%{transform:translateY(-8px)}}
+.antenna{position:absolute;width:7px;height:20px;top:-17px;left:68px;
+  border-radius:8px;background:#65d9ff}
+.antenna:after{content:"";position:absolute;width:13px;height:13px;
+  border-radius:50%;background:#6beaff;top:-8px;left:-3px;
+  box-shadow:0 0 13px #58eaff}
+.ear{position:absolute;width:13px;height:37px;top:48px;
+  background:#4278a8;border-radius:8px}
+.ear.left{left:-10px}.ear.right{right:-10px}
+.face{position:absolute;inset:20px 15px 17px;border-radius:27px;
+  background:linear-gradient(145deg,#081322,#101c32);
+  border:1px solid #38618a;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:19px}
+.eyes{display:flex;gap:34px;align-items:center}
+.eye{width:17px;height:23px;border-radius:50%;
+  background:#5eeaff;box-shadow:0 0 13px #42dfff;
+  animation:blink 5s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}
+  48%{transform:scaleY(.08)}}
+.mouth{width:28px;height:9px;border-bottom:4px solid #61eaff;
+  border-radius:0 0 20px 20px}
+.robot.talking .mouth{height:15px;border:3px solid #61eaff;
+  border-radius:50%;animation:talk .22s infinite alternate}
+@keyframes talk{to{transform:scaleY(.5)}}
+.robot.listening{border-color:#ff718f;box-shadow:0 0 40px #ff507766}
+.robot.listening .eye{background:#ff91a7;box-shadow:0 0 15px #ff718f}
+.robot.thinking .aura{animation:aura .5s infinite}
+.hero h2{font-size:23px;margin:0 0 6px}
+.hero p{color:var(--muted);font-size:13px;margin:0}
+.speech-state{font-size:12px;color:var(--cyan);margin-top:12px;min-height:18px}
+.section-title{font-size:13px;color:var(--muted);margin:12px 2px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mode{background:linear-gradient(145deg,#141f34,#101729);
+  color:var(--text);border:1px solid var(--line);border-radius:14px;
+  min-height:70px;padding:9px 4px;transition:.2s}
+.mode span{display:block;font-size:22px;margin-bottom:5px}
+.mode small{font-size:11px}
+.mode.active{border-color:var(--cyan);background:#15344a;
+  box-shadow:0 0 17px #42caff22}
+.chat{margin-top:19px;border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;background:#0c1322;display:flex;flex-direction:column}
+.chat-head{padding:14px;background:linear-gradient(90deg,#17243c,#111a2c);
+  display:flex;align-items:center;justify-content:space-between}
+.chat-head strong{font-size:14px}
+.chat-head button{border:0;background:none;color:var(--muted);font-size:12px}
+.messages{height:330px;overflow-y:auto;padding:14px;display:flex;
+  flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:11px 14px;border-radius:15px;
+  line-height:1.8;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:#18253d;border:1px solid #2a3c5a;
+  border-top-right-radius:4px}
+.msg.user{align-self:flex-end;background:#174b72;border:1px solid #286b9c;
+  border-top-left-radius:4px}
+.msg-tools{display:flex;gap:12px;margin-top:6px}
+.msg-tools button{border:0;background:none;color:var(--cyan);font-size:11px}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:12px;
+  background:#121c2e;border-top:1px solid var(--line)}
+.composer textarea{flex:1;min-width:0;resize:none;min-height:47px;
+  max-height:120px;padding:12px;border-radius:13px;
+  border:1px solid var(--line);background:#091321;color:var(--text);outline:none}
+.composer textarea:focus{border-color:var(--blue)}
+.action{width:46px;height:46px;flex-shrink:0;border-radius:14px;
+  border:1px solid var(--line);background:#1a2942;color:white;font-size:19px}
+.action.primary{background:linear-gradient(135deg,#138fce,#7456e8);border:0}
+.action.listening{background:#8c2944;border-color:#ff718f}
+.tools-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tools-row button{padding:11px 4px;border-radius:12px;border:1px solid var(--line);
+  background:#121b2d;color:var(--muted);font-size:12px}
+.panel{margin-top:17px;padding:15px;border:1px solid var(--line);
+  border-radius:17px;background:linear-gradient(145deg,#141f34,#0e1627)}
+.panel h3{font-size:15px;margin:0 0 13px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:11px;border-radius:10px;
+  border:1px solid var(--line);background:#091321;color:var(--text);outline:none}
+input[type=range]{padding:0;accent-color:var(--cyan)}
+.panel button.test{width:100%;padding:12px;margin-top:12px;
+  border:0;border-radius:11px;background:linear-gradient(120deg,#167fc0,#6252cf);
+  color:white}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+footer{text-align:center;color:#657b9b;font-size:11px;padding:20px 0}
+@media(min-width:600px){.app{padding:22px}.modes{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
-  <div class="brand">
-    <div class="logo">🤖</div>
-    <div>
-      <h1>أبو صطيف AI</h1>
-      <small>رفيقك الذكي</small>
-    </div>
-  </div>
-  <div class="status" id="status">الواجهة جاهزة</div>
+ <div class="brand">
+  <div class="logo">🤖</div>
+  <div><h1>أبو صطيف AI</h1><small>رفيقك الذكي · النسخة الجديدة</small></div>
+ </div>
+ <div class="status" id="status">جاهز</div>
 </header>
 
 <section class="hero">
-  <div class="robot" id="robot">🤖</div>
-  <h2 id="welcome">أهلاً! أنا أبو صطيف</h2>
-  <p id="modeDescription">اختار شخصيتي وبلّش الحكي معي.</p>
+ <div class="robot-stage">
+  <div class="aura"></div>
+  <div class="robot" id="robot">
+   <div class="antenna"></div><div class="ear left"></div><div class="ear right"></div>
+   <div class="face">
+    <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+    <div class="mouth"></div>
+   </div>
+  </div>
+ </div>
+ <h2 id="welcome">أهلاً! أنا أبو صطيف</h2>
+ <p id="modeDescription">جاهز للسوالف والاختراعات والأفكار الجديدة.</p>
+ <div class="speech-state" id="speechState">بانتظارك يا غيث...</div>
 </section>
 
-<div class="section-title">اختار شخصية أبو صطيف</div>
+<div class="section-title">🎭 شخصيات أبو صطيف</div>
 <div class="modes" id="modes"></div>
 
 <section class="chat">
-  <div class="chat-head">
-    <strong>💬 المحادثة</strong>
-    <button id="clearChat">مسح المحادثة</button>
-  </div>
-  <div class="messages" id="messages" aria-live="polite">
-    <div class="msg bot">يا أهلاً! أنا أبو صطيف. اختار شخصيتي واحكي معي.</div>
-  </div>
-  <div class="composer">
-    <button class="action" id="micBtn" title="تحدث">🎙️</button>
-    <textarea id="messageInput" rows="1"
-      placeholder="اكتب رسالتك هون..."></textarea>
-    <button class="action primary" id="sendBtn" title="إرسال">➤</button>
-  </div>
+ <div class="chat-head">
+  <strong>💬 محادثتنا</strong>
+  <button id="clearChat">مسح المحادثة</button>
+ </div>
+ <div class="messages" id="messages" aria-live="polite">
+  <div class="msg bot">أهلاً وسهلاً! أنا أبو صطيف. شو بدنا نعمل اليوم؟</div>
+ </div>
+ <div class="composer">
+  <button class="action" id="micBtn" title="تحدث">🎙️</button>
+  <textarea id="messageInput" rows="1" placeholder="احكي معي أو اكتب رسالتك..."></textarea>
+  <button class="action primary" id="sendBtn" title="إرسال">➤</button>
+ </div>
 </section>
 
-<div class="bottom">
-  <button id="voiceBtn">🔊 الصوت: تشغيل</button>
-  <button id="stopVoiceBtn">⏹ إيقاف الصوت</button>
-  <button id="downloadChat">⬇ حفظ المحادثة</button>
+<div class="tools-row">
+ <button id="voiceBtn">🔊 الصوت تشغيل</button>
+ <button id="stopVoiceBtn">⏹ إيقاف الصوت</button>
+ <button id="downloadChat">⬇ حفظ المحادثة</button>
 </div>
 
-<section class="settings">
-  <h3>⚙️ إعدادات الاتصال والصوت</h3>
+<section class="panel">
+ <h3>⚙️ إعدادات أبو صطيف</h3>
+ <label for="apiUrl">رابط خادم الذكاء الاصطناعي Apps Script</label>
+ <input id="apiUrl" type="url" placeholder="رابط ينتهي بـ /exec">
 
-  <label for="apiUrl">رابط خادم أبو صطيف Apps Script</label>
-  <input id="apiUrl" type="url"
-    placeholder="ضع رابط Web App المنتهي بـ /exec">
+ <label for="voiceSelect">اختيار الصوت العربي</label>
+ <select id="voiceSelect"><option value="">الصوت العربي الافتراضي</option></select>
 
-  <label for="voiceSelect">الصوت العربي المتاح على جهازك</label>
-  <select id="voiceSelect">
-    <option value="">الصوت الافتراضي</option>
-  </select>
+ <label for="speed">سرعة الكلام</label>
+ <input id="speed" type="range" min="0.75" max="1.15" step="0.05" value="0.9">
 
-  <label for="speed">سرعة الكلام</label>
-  <input id="speed" type="range" min="0.75" max="1.15"
-    step="0.05" value="0.9">
+ <label for="pitch">طبقة الصوت</label>
+ <input id="pitch" type="range" min="0.7" max="1.3" step="0.05" value="0.95">
 
-  <button id="saveSettings">حفظ الإعدادات</button>
-  <div class="note">
-    الميكروفون يحتاج إذن المتصفح واتصال HTTPS.
-    الأصوات المتاحة تعتمد على جهازك والمتصفح.
-  </div>
+ <button class="test" id="testVoice">🎧 جرّب صوت أبو صطيف</button>
+ <button class="test" id="saveSettings">💾 حفظ الإعدادات</button>
+ <div class="note">
+  الصوت المستخدم مجاني ومن الأصوات العربية المتاحة على جهازك.
+  إذا لم يظهر صوت عربي جيد، يمكن تثبيت صوت عربي إضافي من إعدادات تحويل النص إلى كلام في أندرويد.
+  الميكروفون يحتاج إذن المتصفح واتصال HTTPS.
+ </div>
 </section>
-
-<footer>ABU SUTAIF AI · الإصدار الأول</footer>
+<footer>ABU SUTAIF AI · MADE WITH IDEAS</footer>
 </div>
 
 <script>
 "use strict";
 
-/* ضع رابط Apps Script بعد تجهيز الخادم */
-const DEFAULT_API_URL = "";
-
-const personalities = [
-  {name:"رفيق السوالف",emoji:"😎",description:"صاحب سوالف عفوي ومرح."},
-  {name:"المشاكس",emoji:"😈",description:"خفيف دم ويحب المزاح."},
-  {name:"المخترع",emoji:"💡",description:"يفكر بأفكار واختراعات جديدة."},
-  {name:"المهندس",emoji:"⚙️",description:"يحلل الأجهزة والمشاريع."},
-  {name:"المنافس",emoji:"🏆",description:"يحب التحديات والتطوير."},
-  {name:"المحقق",emoji:"🕵️",description:"يدقق بالتفاصيل ويبحث عن الحقيقة."},
-  {name:"الفيلسوف",emoji:"🧠",description:"يناقش الأفكار والأسئلة العميقة."},
-  {name:"المناظر",emoji:"🎙️",description:"يناقش بالحجة والمنطق والاحترام."},
-  {name:"اللاعب",emoji:"🎮",description:"يحب الألعاب والتحديات."},
-  {name:"الحكواتي",emoji:"📖",description:"يروي القصص بطريقة ممتعة."},
-  {name:"الكوميدي",emoji:"😂",description:"يضيف الفكاهة للمحادثة."},
-  {name:"الناقد",emoji:"🔍",description:"يعطي رأياً صريحاً وبنّاءً."},
-  {name:"المستكشف",emoji:"🌍",description:"فضولي ويحب اكتشاف الأشياء."},
-  {name:"المبرمج",emoji:"💻",description:"يساعد بالبرمجة وحل الأخطاء."},
-  {name:"صانع الأحلام",emoji:"🚀",description:"يحول الأفكار إلى خطط عملية."}
+const DEFAULT_API_URL="";
+const personalities=[
+ {name:"رفيق السوالف",emoji:"😎",description:"صاحب سوالف عفوي ومرح."},
+ {name:"المشاكس",emoji:"😈",description:"خفيف دم ويحب المزاح."},
+ {name:"المخترع",emoji:"💡",description:"يفكر بأفكار واختراعات جديدة."},
+ {name:"المهندس",emoji:"⚙️",description:"يحلل الأجهزة والمشاريع."},
+ {name:"المنافس",emoji:"🏆",description:"يحب التحديات والتطوير."},
+ {name:"المحقق",emoji:"🕵️",description:"يدقق بالتفاصيل ويبحث عن الحقيقة."},
+ {name:"الفيلسوف",emoji:"🧠",description:"يناقش الأفكار والأسئلة العميقة."},
+ {name:"المناظر",emoji:"🎙️",description:"يناقش بالحجة والمنطق والاحترام."},
+ {name:"اللاعب",emoji:"🎮",description:"يحب الألعاب والتحديات."},
+ {name:"الحكواتي",emoji:"📖",description:"يروي القصص بطريقة ممتعة."},
+ {name:"الكوميدي",emoji:"😂",description:"يضيف الفكاهة للمحادثة."},
+ {name:"الناقد",emoji:"🔍",description:"يعطي رأياً صريحاً وبنّاءً."},
+ {name:"المستكشف",emoji:"🌍",description:"فضولي ويحب اكتشاف الأشياء."},
+ {name:"المبرمج",emoji:"💻",description:"يساعد بالبرمجة وحل الأخطاء."},
+ {name:"صانع الأحلام",emoji:"🚀",description:"يحول الأفكار إلى خطط عملية."}
 ];
 
-const $ = id => document.getElementById(id);
-let activeMode = 0;
-let history = [];
-let isListening = false;
-let recognition = null;
-let voiceEnabled = true;
-let voices = [];
+const $=id=>document.getElementById(id);
+let activeMode=0,history=[],recognition=null,isListening=false;
+let voiceEnabled=true,voices=[];
 
-function loadSettings() {
-  $("apiUrl").value =
-    localStorage.getItem("abu_api_url") || DEFAULT_API_URL;
-  $("voiceBtn").textContent =
-    localStorage.getItem("abu_voice") === "off"
-      ? "🔇 الصوت: إيقاف"
-      : "🔊 الصوت: تشغيل";
-  voiceEnabled = localStorage.getItem("abu_voice") !== "off";
-  $("speed").value = localStorage.getItem("abu_speed") || "0.9";
+function loadSettings(){
+ $("apiUrl").value=localStorage.getItem("abu_api_url")||DEFAULT_API_URL;
+ voiceEnabled=localStorage.getItem("abu_voice")!=="off";
+ $("voiceBtn").textContent=voiceEnabled?"🔊 الصوت تشغيل":"🔇 الصوت إيقاف";
+ $("speed").value=localStorage.getItem("abu_speed")||"0.9";
+ $("pitch").value=localStorage.getItem("abu_pitch")||"0.95";
 }
 
-function renderModes() {
-  const container = $("modes");
-  container.innerHTML = "";
+function renderModes(){
+ const container=$("modes");container.innerHTML="";
+ personalities.forEach((mode,index)=>{
+  const b=document.createElement("button");
+  b.className="mode"+(index===activeMode?" active":"");
+  const icon=document.createElement("span");icon.textContent=mode.emoji;
+  const name=document.createElement("small");name.textContent=mode.name;
+  b.append(icon,name);b.addEventListener("click",()=>selectMode(index));
+  container.appendChild(b);
+ });
+}
 
-  personalities.forEach((mode,index) => {
-    const button = document.createElement("button");
-    button.className = "mode" + (index === activeMode ? " active" : "");
-    const emoji = document.createElement("span");
-    emoji.textContent = mode.emoji;
-    const label = document.createElement("small");
-    label.textContent = mode.name;
-    button.append(emoji,label);
-    button.addEventListener("click",() => selectMode(index));
-    container.appendChild(button);
+function selectMode(index){
+ activeMode=index;
+ $("welcome").textContent="أبو صطيف — "+personalities[index].name;
+ $("modeDescription").textContent=personalities[index].description;
+ renderModes();
+}
+
+function addMessage(text,type){
+ const box=document.createElement("div");box.className="msg "+type;
+ const content=document.createElement("div");content.textContent=text;
+ box.appendChild(content);
+ if(type==="bot"){
+  const tools=document.createElement("div");tools.className="msg-tools";
+  const b=document.createElement("button");b.textContent="🔊 استمع";
+  b.addEventListener("click",()=>speakText(text));
+  tools.appendChild(b);box.appendChild(tools);
+ }
+ $("messages").appendChild(box);
+ $("messages").scrollTop=$("messages").scrollHeight;
+ return box;
+}
+
+function setStatus(value){$("status").textContent=value}
+function setBusy(value){
+ $("sendBtn").disabled=value;$("sendBtn").textContent=value?"…":"➤";
+ $("robot").classList.toggle("thinking",value);
+}
+
+function jsonpRequest(message,mode){
+ return new Promise((resolve,reject)=>{
+  const api=$("apiUrl").value.trim();
+  if(!api){reject(new Error("أضف رابط Apps Script من الإعدادات أولاً."));return}
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(api)){
+   reject(new Error("رابط Apps Script غير صحيح."));return;
+  }
+  const callback="abuCallback_"+Date.now()+"_"+Math.floor(Math.random()*99999);
+  const script=document.createElement("script");let done=false;
+  const timer=setTimeout(()=>finish(new Error("انتهت مهلة الاتصال بالخادم.")),45000);
+  function finish(error,result){
+   if(done)return;done=true;clearTimeout(timer);script.remove();
+   try{delete window[callback]}catch(e){window[callback]=undefined}
+   if(error)reject(error);else resolve(result);
+  }
+  window[callback]=data=>finish(null,data);
+  script.onerror=()=>finish(new Error("تعذر الوصول إلى الخادم."));
+  const separator=api.includes("?")?"&":"?";
+  const params=new URLSearchParams({
+   callback,message,mode:personalities[mode].name
   });
+  script.src=api+separator+params.toString();
+  document.body.appendChild(script);
+ });
 }
 
-function selectMode(index) {
-  activeMode = index;
-  $("welcome").textContent = "أنا أبو صطيف — " + personalities[index].name;
-  $("modeDescription").textContent = personalities[index].description;
-  $("robot").textContent = personalities[index].emoji;
-  renderModes();
-}
-
-function addMessage(text,type) {
-  const box = document.createElement("div");
-  box.className = "msg " + type;
-  const content = document.createElement("div");
-  content.textContent = text;
-  box.appendChild(content);
-
-  if(type === "bot") {
-    const tools = document.createElement("div");
-    tools.className = "tools";
-    const speak = document.createElement("button");
-    speak.textContent = "🔊 استمع";
-    speak.addEventListener("click",() => speakText(text));
-    tools.appendChild(speak);
-    box.appendChild(tools);
+async function sendMessage(){
+ const input=$("messageInput"),message=input.value.trim();
+ if(!message)return;
+ addMessage(message,"user");
+ history.push({role:"user",text:message});
+ input.value="";input.style.height="47px";
+ setBusy(true);setStatus("عم فكر...");
+ $("speechState").textContent="عم حضّرلك جواب...";
+ const waiting=addMessage("لحظة، أبو صطيف عم يفكر...","bot");
+ try{
+  const result=await jsonpRequest(message,activeMode);
+  waiting.remove();
+  if(!result||result.ok!==true||typeof result.reply!=="string"){
+   throw new Error(result&&result.error?result.error:"الخادم لم يرجع جواباً مفهوماً.");
   }
-
-  $("messages").appendChild(box);
-  $("messages").scrollTop = $("messages").scrollHeight;
-  return box;
+  addMessage(result.reply,"bot");
+  history.push({role:"assistant",text:result.reply});
+  saveHistory();
+  if(voiceEnabled)speakText(result.reply);
+  setStatus("متصل");$("speechState").textContent="خلصت، دورك!";
+ }catch(error){
+  waiting.remove();
+  addMessage("صار خطأ بالاتصال: "+error.message,"bot");
+  setStatus("غير متصل");$("speechState").textContent="في مشكلة بالاتصال";
+ }finally{setBusy(false)}
 }
 
-function setStatus(text) {
-  $("status").textContent = text;
+function saveHistory(){
+ try{localStorage.setItem("abu_history",JSON.stringify(history.slice(-100)))}catch(e){}
 }
-
-function setBusy(busy) {
-  $("sendBtn").disabled = busy;
-  $("sendBtn").textContent = busy ? "…" : "➤";
-}
-
-function jsonpRequest(message,mode) {
-  return new Promise((resolve,reject) => {
-    const api = $("apiUrl").value.trim();
-    if(!api) {
-      reject(new Error("أضف رابط Apps Script من الإعدادات أولاً."));
-      return;
-    }
-
-    if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(api)) {
-      reject(new Error("الرابط غير صحيح. استخدم رابط Apps Script المنتهي بـ /exec."));
-      return;
-    }
-
-    const callbackName = "abuCallback_" +
-      Date.now() + "_" + Math.floor(Math.random()*100000);
-
-    const script = document.createElement("script");
-    let finished = false;
-
-    const timer = setTimeout(() => {
-      finish(new Error("انتهت مهلة الاتصال. تحقق من الخادم."));
-    },45000);
-
-    function finish(error,result) {
-      if(finished) return;
-      finished = true;
-      clearTimeout(timer);
-      script.remove();
-      try { delete window[callbackName]; } catch(e) {
-        window[callbackName] = undefined;
-      }
-      if(error) reject(error);
-      else resolve(result);
-    }
-
-    window[callbackName] = data => finish(null,data);
-    script.onerror = () =>
-      finish(new Error("تعذر الوصول إلى الخادم. تحقق من الرابط والإنترنت."));
-
-    const separator = api.includes("?") ? "&" : "?";
-    const params = new URLSearchParams({
-      callback:callbackName,
-      message:message,
-      mode:personalities[mode].name
-    });
-
-    script.src = api + separator + params.toString();
-    document.body.appendChild(script);
-  });
-}
-
-async function sendMessage() {
-  const input = $("messageInput");
-  const message = input.value.trim();
-  if(!message) return;
-
-  addMessage(message,"user");
-  history.push({role:"user",text:message,mode:personalities[activeMode].name});
-  input.value = "";
-  input.style.height = "45px";
-
-  setBusy(true);
-  setStatus("عم فكر...");
-  const waiting = addMessage("أبو صطيف عم يفكر...","bot");
-
-  try {
-    const result = await jsonpRequest(message,activeMode);
-    waiting.remove();
-
-    if(!result || result.ok !== true || typeof result.reply !== "string") {
-      throw new Error(result && result.error
-        ? result.error : "الخادم لم يرجع رداً مفهوماً.");
-    }
-
-    addMessage(result.reply,"bot");
-    history.push({role:"assistant",text:result.reply});
-    saveHistory();
-
-    if(voiceEnabled) speakText(result.reply);
-    setStatus("متصل");
-  } catch(error) {
-    waiting.remove();
-    addMessage("ما قدرت اتصل بالذكاء الاصطناعي: " +
-      error.message,"bot");
-    setStatus("بانتظار الاتصال");
-  } finally {
-    setBusy(false);
+function restoreHistory(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("abu_history")||"[]");
+  if(Array.isArray(saved)&&saved.length){
+   history=saved.slice(-100);$("messages").innerHTML="";
+   history.forEach(item=>{
+    if(item&&typeof item.text==="string")
+     addMessage(item.text,item.role==="user"?"user":"bot");
+   });
   }
+ }catch(e){history=[]}
+}
+function clearChat(){
+ if(!confirm("متأكد بدك تمسح المحادثة؟"))return;
+ history=[];localStorage.removeItem("abu_history");
+ $("messages").innerHTML="";
+ addMessage("رجعنا من الأول! شو بدك نحكي؟","bot");
 }
 
-function saveHistory() {
-  try {
-    localStorage.setItem("abu_history",JSON.stringify(history.slice(-100)));
-  } catch(error) {}
+function loadVoices(){
+ if(!("speechSynthesis" in window))return;
+ voices=speechSynthesis.getVoices();
+ const select=$("voiceSelect"),old=localStorage.getItem("abu_voice_name")||"";
+ select.innerHTML='<option value="">الصوت العربي الافتراضي</option>';
+ voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"))
+ .forEach(v=>{
+  const option=document.createElement("option");
+  option.value=v.name;option.textContent=v.name+" — "+v.lang;
+  select.appendChild(option);
+ });
+ if(old)select.value=old;
 }
 
-function restoreHistory() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("abu_history") || "[]");
-    if(Array.isArray(saved)) {
-      history = saved.slice(-100);
-      if(history.length) {
-        $("messages").innerHTML = "";
-        history.forEach(item => {
-          if(item && typeof item.text === "string") {
-            addMessage(item.text,item.role === "user" ? "user" : "bot");
-          }
-        });
-      }
-    }
-  } catch(error) {
-    history = [];
-  }
+function speakText(text){
+ if(!voiceEnabled||!("speechSynthesis" in window)){
+  $("speechState").textContent="ميزة الصوت غير متاحة";return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ const selected=voices.find(v=>v.name===$("voiceSelect").value);
+ const arabic=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));
+ utterance.voice=selected||arabic||null;
+ utterance.lang=utterance.voice?utterance.voice.lang:"ar";
+ utterance.rate=Number($("speed").value)||0.9;
+ utterance.pitch=Number($("pitch").value)||0.95;
+ utterance.volume=1;
+ utterance.onstart=()=>{
+  $("robot").classList.add("talking");
+  $("speechState").textContent="أبو صطيف عم يحكي...";
+ };
+ utterance.onend=()=>{
+  $("robot").classList.remove("talking");
+  $("speechState").textContent="جاهز يسمعك";
+ };
+ utterance.onerror=()=>{
+  $("robot").classList.remove("talking");
+  $("speechState").textContent="تعذر تشغيل الصوت";
+ };
+ speechSynthesis.speak(utterance);
+}
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ $("robot").classList.remove("talking");
+ $("speechState").textContent="تم إيقاف الصوت";
 }
 
-function clearChat() {
-  if(!confirm("متأكد بدك تمسح المحادثة؟")) return;
-  history = [];
-  localStorage.removeItem("abu_history");
-  $("messages").innerHTML = "";
-  addMessage("رجعنا من الأول! شو بدك نحكي؟","bot");
-}
-
-function loadVoices() {
-  if(!("speechSynthesis" in window)) return;
-  voices = speechSynthesis.getVoices();
-  const select = $("voiceSelect");
-  const previous = localStorage.getItem("abu_voice_name") || "";
-  select.innerHTML = '<option value="">الصوت الافتراضي</option>';
-
-  voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ar"))
-    .forEach((voice,index) => {
-      const option = document.createElement("option");
-      option.value = voice.name;
-      option.textContent = voice.name + " — " + voice.lang;
-      select.appendChild(option);
-    });
-
-  if(previous) select.value = previous;
-}
-
-function speakText(text) {
-  if(!voiceEnabled || !("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  const selectedName = $("voiceSelect").value;
-  const selectedVoice = voices.find(v => v.name === selectedName);
-  const arabicVoice = voices.find(v =>
-    v.lang && v.lang.toLowerCase().startsWith("ar"));
-
-  utterance.voice = selectedVoice || arabicVoice || null;
-  utterance.lang = utterance.voice ? utterance.voice.lang : "ar";
-  utterance.rate = Number($("speed").value) || 0.9;
-  utterance.pitch = 0.88;
-  utterance.volume = 1;
-  speechSynthesis.speak(utterance);
-}
-
-function stopVoice() {
-  if("speechSynthesis" in window) speechSynthesis.cancel();
-}
-
-function setupMicrophone() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if(!SpeechRecognition) {
-    $("micBtn").disabled = true;
-    $("micBtn").title = "المتصفح لا يدعم الإملاء الصوتي";
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "ar-SY";
-  recognition.interimResults = true;
-  recognition.continuous = false;
-
-  recognition.onstart = () => {
-    isListening = true;
-    $("micBtn").classList.add("listening");
-    setStatus("عم اسمعك...");
-  };
-
-  recognition.onresult = event => {
-    let transcript = "";
-    for(let i = event.resultIndex;i < event.results.length;i++) {
-      transcript += event.results[i][0].transcript;
-    }
-    $("messageInput").value = transcript;
-  };
-
-  recognition.onerror = event => {
-    setStatus("مشكلة بالميكروفون: " + event.error);
-  };
-
-  recognition.onend = () => {
-    isListening = false;
-    $("micBtn").classList.remove("listening");
-    setStatus("جاهز");
-  };
+function setupMicrophone(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  $("micBtn").title="المتصفح لا يدعم التعرف على الكلام";
+  return;
+ }
+ recognition=new SpeechRecognition();
+ recognition.lang="ar-SY";
+ recognition.interimResults=true;
+ recognition.continuous=false;
+ recognition.onstart=()=>{
+  isListening=true;$("micBtn").classList.add("listening");
+  $("robot").classList.add("listening");
+  $("speechState").textContent="عم اسمعك...";
+ };
+ recognition.onresult=event=>{
+  let transcript="";
+  for(let i=event.resultIndex;i<event.results.length;i++)
+   transcript+=event.results[i][0].transcript;
+  $("messageInput").value=transcript;
+ };
+ recognition.onerror=event=>{
+  $("speechState").textContent="مشكلة بالميكروفون: "+event.error;
+ };
+ recognition.onend=()=>{
+  isListening=false;$("micBtn").classList.remove("listening");
+  $("robot").classList.remove("listening");
+  if($("messageInput").value.trim())$("speechState").textContent="وصل كلامك، اضغط إرسال";
+  else $("speechState").textContent="جاهز يسمعك";
+ };
 }
 
 $("sendBtn").addEventListener("click",sendMessage);
 $("clearChat").addEventListener("click",clearChat);
 $("stopVoiceBtn").addEventListener("click",stopVoice);
-
-$("messageInput").addEventListener("keydown",event => {
-  if(event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
+$("messageInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendMessage()}
+});
+$("messageInput").addEventListener("input",event=>{
+ event.target.style.height="47px";
+ event.target.style.height=Math.min(event.target.scrollHeight,120)+"px";
+});
+$("micBtn").addEventListener("click",()=>{
+ if(!recognition){
+  addMessage("التعرف على الكلام غير مدعوم في هذا المتصفح. جرّب Chrome.","bot");return;
+ }
+ try{if(isListening)recognition.stop();else recognition.start()}
+ catch(e){$("speechState").textContent="تعذر تشغيل الميكروفون"}
+});
+$("voiceBtn").addEventListener("click",()=>{
+ voiceEnabled=!voiceEnabled;
+ localStorage.setItem("abu_voice",voiceEnabled?"on":"off");
+ $("voiceBtn").textContent=voiceEnabled?"🔊 الصوت تشغيل":"🔇 الصوت إيقاف";
+ if(!voiceEnabled)stopVoice();
+});
+$("testVoice").addEventListener("click",()=>{
+ speakText("أهلاً غيث! أنا أبو صطيف. كيفك اليوم؟ عندي أفكار جديدة ومتحمس نشتغل سوا.");
+});
+$("saveSettings").addEventListener("click",()=>{
+ localStorage.setItem("abu_api_url",$("apiUrl").value.trim());
+ localStorage.setItem("abu_speed",$("speed").value);
+ localStorage.setItem("abu_pitch",$("pitch").value);
+ localStorage.setItem("abu_voice_name",$("voiceSelect").value);
+ addMessage("تم حفظ الإعدادات على جهازك.","bot");
+});
+$("downloadChat").addEventListener("click",()=>{
+ const content=history.map(item=>
+  (item.role==="user"?"أنت: ":"أبو صطيف: ")+item.text
+ ).join("\n\n");
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;link.download="abu-sutaif-chat.txt";
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-$("messageInput").addEventListener("input",event => {
-  event.target.style.height = "45px";
-  event.target.style.height =
-    Math.min(event.target.scrollHeight,120) + "px";
-});
-
-$("micBtn").addEventListener("click",() => {
-  if(!recognition) {
-    addMessage("الإملاء الصوتي غير مدعوم في هذا المتصفح. جرّب Chrome.","bot");
-    return;
-  }
-  try {
-    if(isListening) recognition.stop();
-    else recognition.start();
-  } catch(error) {
-    setStatus("تعذر تشغيل الميكروفون");
-  }
-});
-
-$("voiceBtn").addEventListener("click",() => {
-  voiceEnabled = !voiceEnabled;
-  localStorage.setItem("abu_voice",voiceEnabled ? "on" : "off");
-  $("voiceBtn").textContent =
-    voiceEnabled ? "🔊 الصوت: تشغيل" : "🔇 الصوت: إيقاف";
-  if(!voiceEnabled) stopVoice();
-});
-
-$("saveSettings").addEventListener("click",() => {
-  localStorage.setItem("abu_api_url",$("apiUrl").value.trim());
-  localStorage.setItem("abu_speed",$("speed").value);
-  localStorage.setItem("abu_voice_name",$("voiceSelect").value);
-  addMessage("تم حفظ الإعدادات على هذا الجهاز.","bot");
-});
-
-$("downloadChat").addEventListener("click",() => {
-  const text = history.map(item =>
-    (item.role === "user" ? "أنت: " : "أبو صطيف: ") + item.text
-  ).join("\n\n");
-
-  const blob = new Blob([text],{type:"text/plain;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "abu-sutaif-chat.txt";
-  link.click();
-  URL.revokeObjectURL(url);
-});
-
-loadSettings();
-renderModes();
-restoreHistory();
-setupMicrophone();
-loadVoices();
-
-if("speechSynthesis" in window) {
-  speechSynthesis.onvoiceschanged = loadVoices;
-}
+loadSettings();renderModes();restoreHistory();setupMicrophone();loadVoices();
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=loadVoices;
 </script>
 </body>
 </html>
